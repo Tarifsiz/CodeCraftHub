@@ -1,6 +1,7 @@
 const User = require('../models/userModel');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
+
 // Register a new user
 exports.registerUser = async (req, res) => {
     const { username, email, password } = req.body;
@@ -13,6 +14,7 @@ exports.registerUser = async (req, res) => {
         res.status(500).json({ error: 'Registration failed.' });
     }
 };
+
 // Login user
 exports.loginUser = async (req, res) => {
     const { email, password } = req.body;
